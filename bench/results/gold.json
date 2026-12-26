@@ -1,0 +1,38 @@
+{
+  "experiment": "gold",
+  "cores": 4,
+  "reps": 3,
+  "facts": {
+    "rows": 15000000,
+    "days_total": 33,
+    "days_recomputed": 3
+  },
+  "variants": {
+    "full rebuild": {
+      "median_s": 8.16,
+      "all_s": [
+        8.16,
+        9.08,
+        7.76
+      ],
+      "slowest_stage_tasks": 4,
+      "slowest_task_s": 4.33,
+      "median_task_s": 4.1,
+      "shuffle_write_mb": 78.4,
+      "spill_mb": 0.0
+    },
+    "affected days only": {
+      "median_s": 2.13,
+      "all_s": [
+        2.25,
+        1.95,
+        2.13
+      ],
+      "slowest_stage_tasks": 3,
+      "slowest_task_s": 0.6,
+      "median_task_s": 0.57,
+      "shuffle_write_mb": 7.8,
+      "spill_mb": 0.0
+    }
+  }
+}
