@@ -1,0 +1,50 @@
+{
+  "experiment": "quality",
+  "cores": 4,
+  "reps": 3,
+  "facts": {
+    "rows": 15000000,
+    "rules": 8
+  },
+  "variants": {
+    "one job per rule": {
+      "median_s": 2.99,
+      "all_s": [
+        3.36,
+        2.85,
+        2.99
+      ],
+      "slowest_stage_tasks": 4,
+      "slowest_task_s": 0.86,
+      "median_task_s": 0.79,
+      "shuffle_write_mb": 0.0,
+      "spill_mb": 0.0
+    },
+    "single pass over _failed array": {
+      "median_s": 2.86,
+      "all_s": [
+        2.86,
+        2.77,
+        3.56
+      ],
+      "slowest_stage_tasks": 4,
+      "slowest_task_s": 3.31,
+      "median_task_s": 3.01,
+      "shuffle_write_mb": 0.0,
+      "spill_mb": 0.0
+    },
+    "single pass, direct counts": {
+      "median_s": 2.28,
+      "all_s": [
+        2.28,
+        2.21,
+        2.48
+      ],
+      "slowest_stage_tasks": 4,
+      "slowest_task_s": 2.21,
+      "median_task_s": 2.11,
+      "shuffle_write_mb": 0.0,
+      "spill_mb": 0.0
+    }
+  }
+}

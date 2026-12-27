@@ -1,0 +1,19 @@
+# Row rules: a row that fails any rule goes to quarantine with every reason listed.
+# A rule must be a SQL expression that is true for a good row. NULL counts as a failure.
+row_rules:
+  - {name: parseable, expr: "_corrupt IS NULL"}
+  - {name: event_id_present, expr: "event_id IS NOT NULL"}
+  - {name: order_id_present, expr: "order_id IS NOT NULL"}
+  - {name: seller_id_format, expr: "seller_id RLIKE '^S[0-9]{6}$'"}
+  - {name: known_event_type, expr: "event_type IN ('placed','shipped','delivered','cancelled','returned')"}
+  - {name: amount_not_negative, expr: "amount_paise >= 0"}
+  - {name: not_from_future, expr: "event_ts < date_add(batch_date, 1)"}
+  - {name: not_too_late, expr: "event_ts >= date_sub(batch_date, 7)"}
+
+# Batch checks: if any of these fail, nothing from the batch is published.
+batch_checks:
+  min_rows: 1
+  max_quarantine_ratio: 0.05
+  max_duplicate_ratio: 0.10
+  # Compared with the median row count of earlier published batches.
+  max_volume_change: 0.50

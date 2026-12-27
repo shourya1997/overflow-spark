@@ -1,0 +1,47 @@
+{
+  "experiment": "merge",
+  "cores": 4,
+  "reps": 3,
+  "facts": {
+    "target_rows": 15000000,
+    "source_rows": 500000,
+    "metrics": {
+      "no pruning": {
+        "numTargetRowsInserted": "500000",
+        "executionTimeMs": "5606"
+      },
+      "pruned": {
+        "numTargetRowsInserted": "500000",
+        "executionTimeMs": "3674"
+      }
+    }
+  },
+  "variants": {
+    "no pruning": {
+      "median_s": 6.29,
+      "all_s": [
+        6.29,
+        6.06,
+        6.38
+      ],
+      "slowest_stage_tasks": 4,
+      "slowest_task_s": 1.85,
+      "median_task_s": 1.83,
+      "shuffle_write_mb": 129.7,
+      "spill_mb": 0.0
+    },
+    "pruned to batch dates": {
+      "median_s": 4.19,
+      "all_s": [
+        4.19,
+        3.96,
+        4.34
+      ],
+      "slowest_stage_tasks": 1,
+      "slowest_task_s": 1.59,
+      "median_task_s": 1.59,
+      "shuffle_write_mb": 18.7,
+      "spill_mb": 0.0
+    }
+  }
+}

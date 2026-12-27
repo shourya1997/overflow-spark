@@ -1,0 +1,78 @@
+{
+  "experiment": "join",
+  "cores": 4,
+  "reps": 3,
+  "facts": {
+    "rows": 15000000,
+    "rate_rows": 800000,
+    "hot_seller_share": 0.5,
+    "salts": 16
+  },
+  "variants": {
+    "sort-merge, AQE off": {
+      "median_s": 7.03,
+      "all_s": [
+        7.03,
+        6.95,
+        7.15
+      ],
+      "slowest_stage_tasks": 16,
+      "slowest_task_s": 3.6,
+      "median_task_s": 0.46,
+      "shuffle_write_mb": 243.5,
+      "spill_mb": 0.0
+    },
+    "sort-merge, AQE defaults": {
+      "median_s": 5.65,
+      "all_s": [
+        5.65,
+        5.53,
+        5.84
+      ],
+      "slowest_stage_tasks": 5,
+      "slowest_task_s": 3.62,
+      "median_task_s": 2.95,
+      "shuffle_write_mb": 243.5,
+      "spill_mb": 0.0
+    },
+    "sort-merge, AQE tuned (16 MB)": {
+      "median_s": 4.93,
+      "all_s": [
+        5.06,
+        4.78,
+        4.93
+      ],
+      "slowest_stage_tasks": 4,
+      "slowest_task_s": 1.97,
+      "median_task_s": 1.9,
+      "shuffle_write_mb": 243.5,
+      "spill_mb": 0.0
+    },
+    "sort-merge, salted, AQE off": {
+      "median_s": 7.44,
+      "all_s": [
+        7.58,
+        7.44,
+        7.21
+      ],
+      "slowest_stage_tasks": 4,
+      "slowest_task_s": 2.13,
+      "median_task_s": 1.91,
+      "shuffle_write_mb": 444.6,
+      "spill_mb": 0.0
+    },
+    "broadcast": {
+      "median_s": 3.69,
+      "all_s": [
+        3.69,
+        3.89,
+        3.68
+      ],
+      "slowest_stage_tasks": 4,
+      "slowest_task_s": 3.16,
+      "median_task_s": 3.0,
+      "shuffle_write_mb": 0.0,
+      "spill_mb": 0.0
+    }
+  }
+}
